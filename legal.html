@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="uk" data-title-uk="Ліцензії - Clipjar" data-title-en="Licenses - Clipjar">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ліцензії - Clipjar</title>
+  <link rel="icon" href="favicon.ico?v=2" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=2">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png?v=2">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <a class="brand" href="./"><img src="favicon.png" alt="">Clipjar</a>
+    <button class="lang" id="lang" type="button">EN</button>
+  </header>
+
+  <main class="doc" lang="uk">
+    <h1>Ліцензії сторонніх компонентів</h1>
+    <p class="updated">Оновлено 11 грудня 2026</p>
+
+    <p>Clipjar безкоштовний. Усередині апки є три програми з відкритим кодом.</p>
+
+    <h2>FFmpeg 9.0.2</h2>
+    <p>Перекодування і злиття відео й звуку (<code>ffmpeg</code>, <code>ffprobe</code>). Ліцензія <a href="https://www.gnu.org/licenses/gpl-3.0.html">GNU GPL v3</a>. Статична збірка з <a href="https://ffmpeg.martin-riedl.de/">martin-riedl.de</a> з параметрами <code>--enable-gpl --enable-version3</code>. Вихідний код FFmpeg 9.0.2 і текст GPLv3 лежать поруч з апкою на <a href="https://github.com/Leonif/clipjar/releases/tag/v0.5">сторінці релізу</a>. Перелік бібліотек у збірці (x264, x265, libvpx та інші) - на сторінці збірки, а її відкритий скрипт, що завантажує код кожної бібліотеки, - на <a href="https://git.martin-riedl.de/ffmpeg/build-script">git.martin-riedl.de</a>.</p>
+
+    <h2>yt-dlp 2026.10.26</h2>
+    <p>Завантаження відео за посиланням. Ліцензія <a href="https://github.com/yt-dlp/yt-dlp/blob/master/LICENSE">The Unlicense</a>. <a href="https://github.com/yt-dlp/yt-dlp">github.com/yt-dlp/yt-dlp</a></p>
+
+    <h2>Deno 2.9.8</h2>
+    <p>Допоміжне середовище, яке потрібне yt-dlp для деяких сайтів. Ліцензія <a href="https://github.com/denoland/deno/blob/main/LICENSE.md">MIT</a>. <a href="https://github.com/denoland/deno">github.com/denoland/deno</a></p>
+
+    <h2>Звʼязок</h2>
+    <p>Якщо потрібен вихідний код або є питання щодо ліцензій - <a href="https://github.com/Leonif/clipjar/issues">GitHub Issues</a>.</p>
+  </main>
+
+  <main class="doc" lang="en">
+    <h1>Third-party licenses</h1>
+    <p class="updated">Updated December 11, 2026</p>
+
+    <p>Clipjar is free. The app bundles three open-source programs.</p>
+
+    <h2>FFmpeg 9.0.2</h2>
+    <p>Converting and merging video and audio (<code>ffmpeg</code>, <code>ffprobe</code>). Licensed under the <a href="https://www.gnu.org/licenses/gpl-3.0.html">GNU GPL v3</a>. Static build from <a href="https://ffmpeg.martin-riedl.de/">martin-riedl.de</a> configured with <code>--enable-gpl --enable-version3</code>. The FFmpeg 9.0.2 source code and the GPLv3 text are attached to the <a href="https://github.com/Leonif/clipjar/releases/tag/v0.5">release page</a> next to the app. The libraries included in the build (x264, x265, libvpx and others) are listed on the build page; its open-source build script, which fetches each library's source, is at <a href="https://git.martin-riedl.de/ffmpeg/build-script">git.martin-riedl.de</a>.</p>
+
+    <h2>yt-dlp 2026.10.26</h2>
+    <p>Downloading video by link. Licensed under <a href="https://github.com/yt-dlp/yt-dlp/blob/master/LICENSE">The Unlicense</a>. <a href="https://github.com/yt-dlp/yt-dlp">github.com/yt-dlp/yt-dlp</a></p>
+
+    <h2>Deno 2.9.8</h2>
+    <p>A helper runtime yt-dlp needs for some sites. Licensed under <a href="https://github.com/denoland/deno/blob/main/LICENSE.md">MIT</a>. <a href="https://github.com/denoland/deno">github.com/denoland/deno</a></p>
+
+    <h2>Contact</h2>
+    <p>For source code requests or license questions: <a href="https://github.com/Leonif/clipjar/issues">GitHub Issues</a>.</p>
+  </main>
+
+  <footer>
+    <a href="./"><span lang="uk">← На головну</span><span lang="en">← Home</span></a>
+  </footer>
+
+</div>
+<script src="main.js"></script>
+</body>
+</html>
