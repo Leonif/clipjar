@@ -1,8 +1,8 @@
 // Ідентифікатори аналітики. Порожній рядок = сервіс вимкнено.
 var ANALYTICS = {
   // Cloudflare Web Analytics: токен з dash.cloudflare.com → Analytics & Logs → Web Analytics.
-  // Ввімкнено в самому проєкті Pages (Metrics → Web Analytics), тож тут порожньо, щоб не рахувати двічі.
-  cloudflareToken: '',
+  // Cloudflare Web Analytics для clipjar-app.pages.dev (сайт додано вручну, проєкт Pages сам не вставляє).
+  cloudflareToken: '7edfe4b3bb4647019205313240dc2540',
   // Umami Cloud: Settings → Websites → Edit → Website ID.
   umamiWebsiteId: '8b1a159b-0179-4d12-93ad-12dc84ec43e2',
   // Google Analytics 4: Admin → Data streams → Web → Measurement ID (G-XXXXXXXXXX).

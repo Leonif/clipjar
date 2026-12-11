@@ -74,6 +74,8 @@ header.top { display: flex; align-items: center; justify-content: space-between;
   padding: 14px 26px;
 }
 .btn:hover { filter: brightness(1.05); }
+.btn-soon { cursor: default; opacity: .55; }
+.btn-soon:hover { filter: none; }
 .meta { margin-top: 12px; font-size: 14px; color: var(--text-muted); }
 
 section { padding: 40px 0; border-top: 1px solid var(--separator); }
