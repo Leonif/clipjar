@@ -21,7 +21,7 @@
 
   <main>
     <div class="hero">
-      <img src="icon-256.png" alt="Іконка Clipjar">
+      <img src="icon-256.webp" width="160" height="160" alt="Іконка Clipjar">
       <h1>
         <span lang="uk">Вставте посилання - отримайте відео</span>
         <span lang="en">Paste a link, get the video</span>
@@ -39,7 +39,7 @@
         <span lang="en">Free · Apple Silicon · macOS 14+ · version 0.5</span>
       </div>
 
-      <img class="shot hero-shot" src="img/library.webp" width="1600" height="1122"
+      <img class="shot hero-shot" src="img/library.webp" srcset="img/library-820.webp 820w, img/library.webp 1600w" sizes="(max-width: 860px) 100vw, 820px" width="1600" height="1122" fetchpriority="high"
            alt="Бібліотека Clipjar: відео розкладені по темах «Анімація» і «Фантастика»">
     </div>
 
@@ -85,18 +85,18 @@
       <h2><span lang="uk">Як це виглядає</span><span lang="en">How it looks</span></h2>
       <figure class="demo-fig">
         <video class="demo" src="img/demo.mp4" poster="img/demo-poster.webp" width="1280" height="860"
-               autoplay muted loop playsinline preload="metadata"
+               muted loop playsinline preload="none"
                aria-label="Демо: вставили посилання, обрали якість, відео завантажилось і грає у вбудованому плеєрі"></video>
         <figcaption><span lang="uk">Від посилання до перегляду за кілька секунд.</span><span lang="en">From link to playback in seconds.</span></figcaption>
       </figure>
       <div class="shots">
         <figure>
-          <img class="shot" src="img/download.webp" width="1600" height="1096" loading="lazy"
+          <img class="shot" src="img/download.webp" srcset="img/download-800.webp 800w, img/download.webp 1600w" sizes="(max-width: 700px) 100vw, 440px" width="1600" height="1096" loading="lazy" decoding="async"
                alt="Завантаження: прев'ю відео, вибір mp4 або mp3, якості, субтитрів і теми, смуга прогресу">
           <figcaption><span lang="uk">Вставили посилання - бачите прев'ю, обираєте якість, субтитри й тему.</span><span lang="en">Paste a link, see a preview, pick quality, subtitles and topic.</span></figcaption>
         </figure>
         <figure>
-          <img class="shot" src="img/details.webp" width="1600" height="1096" loading="lazy"
+          <img class="shot" src="img/details.webp" srcset="img/details-800.webp 800w, img/details.webp 1600w" sizes="(max-width: 700px) 100vw, 440px" width="1600" height="1096" loading="lazy" decoding="async"
                alt="Деталі відео: вбудований плеєр з кнопкою «Продовжити з 5:12», опис, теги і відомості про файл">
           <figcaption><span lang="uk">Вбудований плеєр продовжує з місця, де ви зупинились. Опис, теги й посилання на оригінал поруч.</span><span lang="en">The built-in player resumes where you stopped. Description, tags and the original link sit next to it.</span></figcaption>
         </figure>

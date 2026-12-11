@@ -91,6 +91,18 @@ var ANALYTICS = {
     settings.addEventListener('click', function (e) { e.preventDefault(); banner.hidden = false; });
   }
 
+  // Демо-відео вантажиться і грає лише коли його видно, щоб не гальмувати першу сторінку.
+  var demo = document.querySelector('video.demo');
+  if (demo && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { demo.play().catch(function () {}); } else { demo.pause(); }
+      });
+    }, { threshold: 0.25 }).observe(demo);
+  } else if (demo) {
+    demo.autoplay = true;
+  }
+
   // Клік «Завантажити» в GA4 (Umami бере його з data-umami-event)
   document.querySelectorAll('[data-umami-event]').forEach(function (el) {
     el.addEventListener('click', function () {
