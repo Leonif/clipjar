@@ -1,12 +1,12 @@
 // Ідентифікатори аналітики. Порожній рядок = сервіс вимкнено.
 var ANALYTICS = {
   // Cloudflare Web Analytics: токен з dash.cloudflare.com → Analytics & Logs → Web Analytics.
-  // Якщо аналітику ввімкнено в самому проєкті Pages (Metrics → Web Analytics), лиш порожнім.
+  // Ввімкнено в самому проєкті Pages (Metrics → Web Analytics), тож тут порожньо, щоб не рахувати двічі.
   cloudflareToken: '',
   // Umami Cloud: Settings → Websites → Edit → Website ID.
-  umamiWebsiteId: '',
+  umamiWebsiteId: '8b1a159b-0179-4d12-93ad-12dc84ec43e2',
   // Google Analytics 4: Admin → Data streams → Web → Measurement ID (G-XXXXXXXXXX).
-  ga4MeasurementId: ''
+  ga4MeasurementId: 'G-WMM1SNGVKV'
 };
 
 (function () {
