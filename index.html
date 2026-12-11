@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="uk">
+<html lang="uk" data-title-uk="TubeGrab - завантаження відео для Mac" data-title-en="TubeGrab - video downloader for Mac">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -27,7 +27,7 @@
         <span lang="uk">Безкоштовна апка для Mac. Зберігає відео в mp4 або лише звук у mp3, разом із субтитрами, і сама розкладає все по темах.</span>
         <span lang="en">A free Mac app. Saves video as mp4 or audio-only mp3, with subtitles, and sorts everything into topic folders for you.</span>
       </p>
-      <a class="btn" href="https://github.com/Leonif/tubegrab/releases/latest">
+      <a class="btn" href="https://github.com/Leonif/tubegrab/releases/latest" data-umami-event="download">
         <span lang="uk">Завантажити для Mac</span>
         <span lang="en">Download for Mac</span>
       </a>
@@ -115,25 +115,20 @@
   </main>
 
   <footer>
-    <span lang="uk">TubeGrab · зроблено в Україні</span>
-    <span lang="en">TubeGrab · made in Ukraine</span>
+    <span lang="uk">TubeGrab · зроблено в Україні · <a href="privacy.html">Конфіденційність</a></span>
+    <span lang="en">TubeGrab · made in Ukraine · <a href="privacy.html">Privacy</a></span>
+    <a href="#" id="cookie-settings" hidden> · <span lang="uk">Налаштування куків</span><span lang="en">Cookie settings</span></a>
   </footer>
 
 </div>
-<script>
-  (function () {
-    var root = document.documentElement, btn = document.getElementById('lang');
-    function set(l) {
-      root.lang = l;
-      btn.textContent = l === 'uk' ? 'EN' : 'UA';
-      document.title = l === 'uk' ? 'TubeGrab - завантаження відео для Mac' : 'TubeGrab - video downloader for Mac';
-      try { localStorage.setItem('lang', l); } catch (e) {}
-    }
-    var saved = null;
-    try { saved = localStorage.getItem('lang'); } catch (e) {}
-    set(saved === 'en' ? 'en' : 'uk');
-    btn.addEventListener('click', function () { set(root.lang === 'uk' ? 'en' : 'uk'); });
-  })();
-</script>
+<div class="consent" id="consent" hidden role="dialog" aria-label="Cookies">
+  <p lang="uk">Ми рахуємо відвідування без куків. Дозвольте ще Google Analytics з куками, щоб краще розуміти, звідки приходять люди? <a href="privacy.html">Детальніше</a></p>
+  <p lang="en">We count visits without cookies. May we also use Google Analytics, which sets cookies, to better understand where visitors come from? <a href="privacy.html">Details</a></p>
+  <div class="consent-actions">
+    <button type="button" id="consent-reject" class="btn-ghost"><span lang="uk">Відхилити</span><span lang="en">Decline</span></button>
+    <button type="button" id="consent-accept" class="btn-ghost"><span lang="uk">Прийняти</span><span lang="en">Accept</span></button>
+  </div>
+</div>
+<script src="main.js"></script>
 </body>
 </html>

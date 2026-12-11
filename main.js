@@ -1,0 +1,100 @@
+// Ідентифікатори аналітики. Порожній рядок = сервіс вимкнено.
+var ANALYTICS = {
+  // Cloudflare Web Analytics: токен з dash.cloudflare.com → Analytics & Logs → Web Analytics.
+  // Якщо аналітику ввімкнено в самому проєкті Pages (Metrics → Web Analytics), лиш порожнім.
+  cloudflareToken: '',
+  // Umami Cloud: Settings → Websites → Edit → Website ID.
+  umamiWebsiteId: '',
+  // Google Analytics 4: Admin → Data streams → Web → Measurement ID (G-XXXXXXXXXX).
+  ga4MeasurementId: ''
+};
+
+(function () {
+  var root = document.documentElement;
+
+  function store(key, value) {
+    try {
+      if (value === undefined) return localStorage.getItem(key);
+      localStorage.setItem(key, value);
+    } catch (e) { return null; }
+  }
+
+  function addScript(src, attrs) {
+    var s = document.createElement('script');
+    s.defer = true;
+    s.src = src;
+    for (var k in attrs) s.setAttribute(k, attrs[k]);
+    document.head.appendChild(s);
+  }
+
+  // Мова
+  var btn = document.getElementById('lang');
+  function setLang(l) {
+    root.lang = l;
+    btn.textContent = l === 'uk' ? 'EN' : 'UA';
+    var t = root.getAttribute('data-title-' + l);
+    if (t) document.title = t;
+    store('lang', l);
+  }
+  setLang(store('lang') === 'en' ? 'en' : 'uk');
+  btn.addEventListener('click', function () { setLang(root.lang === 'uk' ? 'en' : 'uk'); });
+
+  // Без куків: працюють завжди
+  if (ANALYTICS.cloudflareToken) {
+    addScript('https://static.cloudflareinsights.com/beacon.min.js',
+      { 'data-cf-beacon': JSON.stringify({ token: ANALYTICS.cloudflareToken }) });
+  }
+  if (ANALYTICS.umamiWebsiteId) {
+    // Кліки по елементах з data-umami-event Umami рахує сам.
+    addScript('https://cloud.umami.is/script.js', { 'data-website-id': ANALYTICS.umamiWebsiteId });
+  }
+
+  // GA4: лише після згоди
+  var gaLoaded = false;
+  function loadGA() {
+    if (gaLoaded || !ANALYTICS.ga4MeasurementId) return;
+    gaLoaded = true;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { dataLayer.push(arguments); };
+    gtag('js', new Date());
+    gtag('config', ANALYTICS.ga4MeasurementId, { anonymize_ip: true });
+    addScript('https://www.googletagmanager.com/gtag/js?id=' + ANALYTICS.ga4MeasurementId, {});
+  }
+
+  var banner = document.getElementById('consent');
+  var settings = document.getElementById('cookie-settings');
+  function decide(choice) {
+    store('consent', choice);
+    banner.hidden = true;
+    if (choice === 'granted') loadGA();
+    else if (gaLoaded) {
+      // Відкликання згоди: стерти куки GA і перезавантажити без нього.
+      document.cookie.split(';').forEach(function (c) {
+        var name = c.split('=')[0].trim();
+        if (name.indexOf('_ga') !== 0) return;
+        ['', '; domain=' + location.hostname, '; domain=.' + location.hostname].forEach(function (d) {
+          document.cookie = name + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + d;
+        });
+      });
+      location.reload();
+    }
+  }
+
+  var consent = store('consent');
+  if (consent === 'granted') loadGA();
+  // Банер і «Налаштування куків» є лише на головній
+  if (ANALYTICS.ga4MeasurementId && banner && settings) {
+    settings.hidden = false;
+    if (consent !== 'granted' && consent !== 'denied') banner.hidden = false;
+    document.getElementById('consent-accept').addEventListener('click', function () { decide('granted'); });
+    document.getElementById('consent-reject').addEventListener('click', function () { decide('denied'); });
+    settings.addEventListener('click', function (e) { e.preventDefault(); banner.hidden = false; });
+  }
+
+  // Клік «Завантажити» в GA4 (Umami бере його з data-umami-event)
+  document.querySelectorAll('[data-umami-event]').forEach(function (el) {
+    el.addEventListener('click', function () {
+      if (window.gtag && gaLoaded) gtag('event', el.getAttribute('data-umami-event'));
+    });
+  });
+})();
