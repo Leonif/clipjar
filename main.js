@@ -49,6 +49,28 @@ var ANALYTICS = {
     addScript('https://cloud.umami.is/script.js', { 'data-website-id': ANALYTICS.umamiWebsiteId });
   }
 
+  // Власний лічильник (AppPulse): сума відвідувань і завантажень за добу по країнах і джерелах, без ідентифікаторів.
+  // Одна вкладка - одне відвідування.
+  function once(event) {
+    try {
+      if (sessionStorage.getItem('counted-' + event)) return;
+      sessionStorage.setItem('counted-' + event, '1');
+      var source = sessionStorage.getItem('source');
+      if (source === null) {
+        var tag = new URLSearchParams(location.search), host = '';
+        try { host = new URL(document.referrer).hostname.replace(/^www\./, ''); } catch (e) {}
+        source = tag.get('utm_source') || tag.get('ct') || (host === location.hostname ? '' : host);
+        sessionStorage.setItem('source', source);
+      }
+      navigator.sendBeacon('https://site-counter.leonif1.workers.dev/hit',
+        JSON.stringify({ site: 'clipjar', event: event, source: source }));
+    } catch (e) {}
+  }
+  once('view');
+  document.querySelectorAll('a.btn[href*="/releases/download/"]').forEach(function (a) {
+    a.addEventListener('click', function () { once('download'); });
+  });
+
   // GA4: лише після згоди
   var gaLoaded = false;
   function loadGA() {
